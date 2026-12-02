@@ -1,7 +1,7 @@
 :root {
-  --c: #7dd3fc;
+  --c: #70d0fc;
   --f: #ffb066;
-  --k: #d4c4ff;
+  --k: #c8b4fe;
   --texto: #ffffff;
   --texto-suave: #d6e8ff;
 }
@@ -14,7 +14,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #04061a; /* fundo escuro da página (cor de exemplo, ajuste no final) */
+  background: #050824; 
   font-family: Inter, system-ui, sans-serif;
   color: var(--texto);
 }
@@ -27,10 +27,10 @@ body {
   padding: 48px 56px;
   margin: 24px;
   border-radius: 28px;
-  background: linear-gradient(160deg, #14498a 0%, #1b5fa8 55%, #2a7ad0 100%);
+  background: linear-gradient(160deg, #14498a 0%, #2068b6 55%, #438bd8 100%);
   box-shadow:
-    0 30px 70px rgba(0, 0, 0, 0.65),     /* sombra escura que separa o cartão do fundo */
-    0 0 80px rgba(42, 122, 208, 0.28);   /* brilho azul suave em volta */
+    0 30px 70px rgba(0, 0, 0, 0.65),     
+    0 0 80px rgba(42, 122, 208, 0.28);   
 }
 
 header, .campos { padding: 0 24px; }
@@ -133,3 +133,25 @@ input:focus-visible, button:focus-visible {
 }
 .destino button[aria-pressed="true"] { background: var(--cor); border-color: var(--cor); color: #0a2540; font-weight: 700; }
 .destino button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+@media (max-width: 600px) {
+  .app {
+    margin: 12px;
+    padding: 32px 20px;
+    gap: 24px;
+  }
+
+  header, .campos { padding: 0; }   
+
+  h1 { font-size: 24px; }
+
+  .resultado { padding: 20px 16px; }
+
+  .valor {
+    font-size: clamp(34px, 11vw, 64px);
+    overflow-wrap: anywhere;
+  }
+
+  .destino { flex-wrap: wrap; justify-content: center; }
+  .destino span { width: 100%; margin: 0; text-align: center; }
+}
