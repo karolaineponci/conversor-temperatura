@@ -1,38 +1,72 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conversor de Temperatura</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversor de Temperatura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <main class="app">
+    <header>
+      <h1>Conversor de Temperatura</h1>
+      <p>Conversão entre °C, °F e K</p>
+    </header>
 
-    <main class="container">
-        <div class="icon">🌡️</div>
-
-        <h1>Conversor de Temperatura</h1>
-
-        <p>
-            Uma forma simples e prática de converter temperaturas
-            entre diferentes escalas.
-        </p>
-
-        <div class="status">
-            <span class="dot"></span>
-            Em desenvolvimento
+    <section class="campos">
+      <div class="campo" data-unit="c">
+        <label for="c">Celsius (°C)</label>
+        <div class="entrada">
+          <input id="c" type="text" inputmode="decimal" autocomplete="off" value="25">
+          <div class="setas">
+            <button type="button" data-step="1" aria-label="Aumentar °C"><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+            <button type="button" data-step="-1" aria-label="Diminuir °C"><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
         </div>
+      </div>
 
-        <p class="message">
-            <strong>Em breve!</strong><br>
-            Nosso conversor estará disponível por aqui.
-        </p>
+      <div class="campo" data-unit="f">
+        <label for="f">Fahrenheit (°F)</label>
+        <div class="entrada">
+          <input id="f" type="text" inputmode="decimal" autocomplete="off" value="77">
+          <div class="setas">
+            <button type="button" data-step="1" aria-label="Aumentar °F"><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+            <button type="button" data-step="-1" aria-label="Diminuir °F"><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+        </div>
+      </div>
 
-        <footer>
-            Desenvolvido com 💙
-        </footer>
-    </main>
+      <div class="campo" data-unit="k">
+        <label for="k">Kelvin (K)</label>
+        <div class="entrada">
+          <input id="k" type="text" inputmode="decimal" autocomplete="off" value="298,15">
+          <div class="setas">
+            <button type="button" data-step="1" aria-label="Aumentar K"><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+            <button type="button" data-step="-1" aria-label="Diminuir K"><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="termometro" aria-hidden="true">
+      <div class="barra"><span class="marcador" id="marcador"></span></div>
+      <div class="extremos"><span>−20 °C</span><span>120 °C</span></div>
+    </section>
+
+    <section class="resultado" id="resultado" data-target="f">
+      <p class="de" id="de" aria-live="polite">25 °C equivalem a</p>
+      <p class="valor" id="valor" aria-live="polite">77 °F</p>
+      <div class="destino">
+        <span>Converter para</span>
+        <button type="button" data-target="c" aria-pressed="false">°C</button>
+        <button type="button" data-target="f" aria-pressed="true">°F</button>
+        <button type="button" data-target="k" aria-pressed="false">K</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
